@@ -20,7 +20,6 @@ venv/
 # logs / local data
 logs/
 *.log
-data/
 *.csv
 *.parquet
 *.h5

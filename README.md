@@ -1,110 +1,80 @@
-# Isen · Python / Data / Quantitative Research
+# finance-program
 
-> 数据采集 → 清洗对齐 → 策略信号 → 回测与风控 → 执行接口 → 复盘
+我是 Isen，在成都做 Python 量化研究。这个仓库放的是我 2023 年到现在写的一些代码，主要有三块：
 
-我是 Isen。这里是我的量化研究工作台：把近几年写过的策略代码、数据工具、研究图表和工程文档整理在一起。
+- OKX 上永续、交割合约的套利策略和因子策略
+- Futu、Tiger 接口上的美股股票、期权、期货策略
+- 数据采集、下单执行、杠杆计算这些配套脚本
 
-我关注三件事：**把数据做干净、把策略做可复现、把风险控制写进流程**。代码主要围绕加密货币套利、股票/期权/期货策略、行情数据采集和交易接口；所有密钥与账户信息都已改为环境变量，仓库不保存真实凭据。
+仓库里一半是回测分析脚本，一半是接模拟盘/实盘接口的交易脚本。API 密钥全部从环境变量读，见 `.env.example`，仓库里没有真实账号信息。
 
-## What I work on
-
-- **数据层**：公开行情/合约数据采集、API 调用、清洗对齐、字段标准化
-- **策略层**：跨期/永续套利、统计套利、新股做空、期权组合与对冲、趋势/均值回归策略
-- **研究层**：信号构建、回测框架、参数对比、样本外验证、失败记录
-- **风险层**：最大可交易数量、杠杆约束、对冲订单、模拟/实盘隔离
-- **工程层**：Python / Pandas、WebSocket、订单与账户接口、研究文档
-
-## Featured projects
-
-### 1. BTC 多策略套利研究
-
-`projects/btc_strategies/`
-
-- 期期套利、期现/永续套利、资金费率、跨期价差、短空新币等策略
-- 从合约数据采集 → 信号 → 下单 → 对冲 → 收益分析的完整链路
-- 包含 41 张早期研究图表和 55 个杠杆数据样本
-- 入口：`projects/btc_strategies/README.md`
-
-### 2. Futu 股票与期权策略
-
-`projects/futu_strategies/`
-
-- 股票策略：长线、Super Up、波动率对冲等
-- 期权策略：Straddle、加权价格、期权对冲
-- 入口：`projects/futu_strategies/README.md`
-
-### 3. Tiger 期权 / 期货 / 股票策略
-
-`projects/tiger_strategies/`
-
-- 期权：公司期权、SPY 期权、期权对冲、加权价格
-- 期货：CCI、MA、Magic Nine、动量突破、斜率拟合趋势
-- 股票：跟盘策略与数据过滤
-- 入口：`projects/tiger_strategies/README.md`
-
-### 4. 数据采集与 API 工具
-
-`projects/data_tools/`
-
-- 公开行情、合约、资金费率、股票数据的采集脚本
-- OKX API 工具与合约信息查询
-- 入口：`projects/data_tools/README.md`
-
-## Risk-aware engineering
-
-风险控制不是单独的口号，而是写在这条交易链路里的约束：
-
-| 环节 | 代码位置 | 作用 |
-|---|---|---|
-| 交易前限额 | `projects/btc_strategies/basic_tool/Account_message.py` | 查询多/空方向最大可交易数量 |
-| 杠杆约束 | `projects/btc_strategies/future_swap_Arbitrage/lever_data/Max_lever_calculate.py` | 计算/维护合约杠杆与可用杠杆 |
-| 杠杆参数管理 | `projects/btc_strategies/future_swap_Arbitrage/lever_data/Lever_list_operate.py` | 按标的维护杠杆配置 |
-| 对冲执行 | `projects/btc_strategies/future_swap_Arbitrage/Hedge_order_operate.py` | 对冲下单、持仓与订单操作 |
-| 订单与账户 | `projects/btc_strategies/basic_tool/Order.py` | 下单、账户查询、订单状态处理 |
-| 模拟/实盘隔离 | `projects/btc_strategies/example/example_real.py` | 使用 flag 区分模拟盘/实盘 |
-| 凭证安全 | `.env.example` | 所有 API 密钥通过环境变量注入 |
-| 数据质量 | `projects/data_tools/spider/` | 采集、字段整理、数据对齐 |
-
-更完整的说明见 [`docs/risk_control.md`](docs/risk_control.md)。
-
-## Repository map
+## 目录
 
 ```text
-projects/
-  btc_strategies/      # BTC 多策略套利、交易接口、研究图表
-  futu_strategies/     # Futu 股票/期权策略
-  tiger_strategies/    # Tiger 期权/期货/股票策略
-  data_tools/          # 数据采集与 API 工具
-  stock_tools/         # 股票因子/选股工具
-data_samples/          # 研究图表与杠杆数据样例
-docs/                  # 架构、风控、项目地图
+strategies/     策略
+  crypto/       OKX 永续、交割合约
+    arbitrage/  期现套利、期期套利、资金成本套利
+    signals/    eLSA / eLSOI 因子、K 线影线、多空回归、新币做空、链上跟庄
+  stocks/       美股股票策略（Futu、Tiger）和 A 股因子筛选（大智慧）
+  options/      美股期权策略（Futu、Tiger）
+  futures/      Tiger 期货策略
+execution/      交易接口与风控：OKX / Futu / Tiger 的账户、下单、杠杆、WebSocket
+data/           采集脚本 + 杠杆档位样本
+research/       研究图表和几篇笔记
+case_studies/   两个写得细一点的案例
+examples/       不用装 SDK、直接读样本就能跑的小例子
+tests/          仓库自检：语法编译、密钥扫描、README 链接
 ```
 
-详细项目清单见 [`docs/project_map.md`](docs/project_map.md)。
+各目录的说明：
 
-## Quick start
+- [strategies/README.md](strategies/README.md)：每个策略是做什么的、主要文件
+- [execution/README.md](execution/README.md)：交易接口，以及下单前的几个检查（最大可交易量、杠杆档位、持仓记录、模拟/实盘）
+- [data/README.md](data/README.md)：采集脚本和数据样本
+- [research/README.md](research/README.md)：图表和笔记索引
+- [case_studies/crypto_arbitrage/README.md](case_studies/crypto_arbitrage/README.md)：期现套利从信号到下单一整套
+- [case_studies/elite_long_short_ratio/README.md](case_studies/elite_long_short_ratio/README.md)：eLSA / eLSOI 因子的两条规则
+- [examples/README.md](examples/README.md)：能直接跑的示例
+
+## 有多少代码
+
+- 策略脚本 156 个：OKX 合约 56 个，美股期权 54 个，美股股票和 A 股因子 27 个，期货 19 个
+- 交易接口 16 个，数据采集 23 个
+- 研究图表 41 张，杠杆档位样本 49 个（`data/samples/lever_data/`）
+- 完整的行情数据 20GB 以上，在本机，没有上传
+
+## 先跑一个能出结果的
 
 ```bash
-cp .env.example .env
-# 在 .env 中填入自己的密钥，不要提交 .env
-pip install -r requirements.txt
+python examples/max_position_demo.py --contract BTC-USDT-SWAP --equity 5000 --price 600
 ```
 
-不同策略依赖的券商/交易所 SDK 不同（如 `futu-api`、`tigeropen`、OKX SDK），需要按项目单独安装。仓库中的代码是研究/学习用途，默认不连接真实账户。
+读 `data/samples/lever_data/` 里的档位样本，按 `execution/okx/lever_data/Max_lever_calculate.py` 的思路，算这个权益下最多能开多少张。不用装 SDK，不连交易所。跑出来是这样：
 
-## Data & privacy
+![杠杆档位示例](examples/lever_tiers.png)
 
-- 仓库不包含真实 API Key、密码、Cookie、账户信息或客户数据；
-- `data_samples/` 只保留少量研究图表和杠杆数据样例，不包含完整行情数据库；
-- 图表仅用于研究展示，回测/历史结果不代表未来收益；
-- 本项目不构成投资建议。
+说明在 [examples/README.md](examples/README.md)，notebook 版在 `examples/leverage_tiers.ipynb`。
 
-## Tech stack
+## 怎么跑
 
-`Python` · `Pandas` · `NumPy` · `Requests` · `WebSocket` · `Matplotlib` · `OKX / Futu / Tiger APIs`
+```bash
+cp .env.example .env      # 填自己的 API key
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
 
----
+`tests/` 只检查语法、有没有疑似写死的密钥、README 里的相对链接，不会连交易所或券商。
 
-## About (English)
+跑具体脚本之前，先看几条：
 
-I'm Isen. This repository is my quantitative research workspace: data collection, cleaning, strategy signals, backtesting, risk-aware execution, and reproducible research documentation. All credentials are environment-based; no real keys or account data are stored here.
+- 很多脚本里写的是我本机的绝对路径（`C:\Users\17720\...`、`D:\python\...`），要改成自己的数据目录。
+- 目录重新整理过，有些 `import` 还是旧目录名，比如 `from Hedge_Arbitrage.xxx import ...`，没有逐个改。
+- 交易所/券商的 SDK 要单独装：代码里 import 的是 `okex` / `okx`、`futu`、`tigeropen`；部分爬虫还用到 `DrissionPage`、`scrapy`，都没写进 requirements。
+- 策略参数里有不少是当时手写的，比如 `BTC-USDT-210409` 这种已经到期的合约，只能当结构参考。
+- 下单脚本用 flag 区分环境：`'0'` 是实盘，`'2'` 是模拟盘。
+
+## 说明
+
+- 代码用 MIT 协议，见 `LICENSE`。
+- 仓库只保留少量样本数据和早期图表，没有真实账户、密钥和交易记录。
+- 图表和回测都是历史数据的结果，不代表实盘收益，不构成投资建议。

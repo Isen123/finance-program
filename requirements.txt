@@ -1,13 +1,15 @@
-# 常用依赖；不同券商/交易所 SDK 需按项目单独安装
+# 常用依赖
 pandas
 numpy
 requests
+urllib3
 matplotlib
-websocket-client
-beautifulsoup4
-lxml
-openpyxl
+websockets
+python-dateutil
 
-# 可选（按需安装）
-# futu-api
-# tigeropen
+# 按需安装（用到哪个项目再装）
+# okex / okx     OKX SDK：老代码 import okex，SNC1_imp.py 用 okx
+# futu-api       Futu OpenAPI
+# tigeropen      Tiger OpenAPI
+# DrissionPage   浏览器自动化（save_banker_url.py 等）
+# scrapy, loguru 资金费爬虫示例.py
