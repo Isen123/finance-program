@@ -18,7 +18,6 @@
 - `FS_implement.py`：主循环。合约对和参数写在这个文件顶部（如 `['BTC-USDT-SWAP', 'BTC-USDT-210409', 0.01, -0.1, ...]`，依次是短期标的、长期标的、shrink 进场率、expand 进场率、shrink 出场率、expand 出场率、杠杆、张数等），调 `shrink_in()` / `expand_in()` / `out()` 下单。
 - `Hedge_order_operate.py`：双腿下单；`read_position()` / `write_position()` 读写本地持仓记录；`adjust_lever()` 设杠杆。
 - `profits_calculate.py`：价差收益计算。
-- `premium_analyze_旧版.py`、`hedge副本.py`：更早的分析脚本和副本，留着没删。
 - 这份代码现在有几处对不上：`FS_implement.py` 顶部的 import 还是旧包名 `Hedge_Arbitrage.*`，调用 `in_signal` 的参数个数也和 `FS_signal.py` 里的定义不一致；`in_signal` 里 `avail_num = 0` 是个占位，还没接上 `get_max_num()`。详见 `case_studies/crypto_arbitrage/`。
 
 ### future_future_arbitrage
@@ -70,7 +69,7 @@
 
 ### short_new_coin
 
-新币做空。`SNC1_an1_v1.py` 顶部写了规则：去掉上市首日，首跌后做空，10 个交易日内有效。`SNC1`～`SNC5` 是几版变体（比如 SNC5 是"一红则空"）。`SNC1_sig.py`、`SNC1_imp.py` 是信号和下单脚本，`c1.py`、`test1.py` 是草稿。
+新币做空。`SNC1_an1_v1.py` 顶部写了规则：去掉上市首日，首跌后做空，10 个交易日内有效。`SNC1`～`SNC5` 是几版变体（比如 SNC5 是"一红则空"）。`SNC1_sig.py`、`SNC1_imp.py` 是信号和下单脚本。
 
 ### web3_follow
 

@@ -7,7 +7,7 @@
 ### crypto/（10 个）
 
 - `save_history_okx.py`、`save_history_bnc.py`：OKX、币安永续合约历史 K 线
-- `c1.py`：OKX `history-candles` 接口翻页取 K 线的函数版（单次 300 根，`after` 往前翻）
+- `okx_history_candles.py`：OKX `history-candles` 接口翻页取 K 线的函数版（单次 300 根，`after` 往前翻）
 - `save_eLSR_okx.py`、`save_eLSR_bnc.py`：精英多空账户比、持仓比数据
 - `资金费爬虫.py`、`资金费爬虫示例.py`：资金费率
 - `save_coin_1m_CMC.py`、`save_coin_1m_GMGN.py`：新币 1 分钟 K 线（CMC、GMGN）
@@ -41,6 +41,13 @@
 | `quoteMaxBorrow` | 同上（合约样本的这一列是空的） |
 
 想直接看这些数怎么用，跑一下 `examples/max_position_demo.py`。
+
+### elite_ls_daily/
+
+6 个合约（SUI、XRP、BONK、NEAR、LINK、UNI）的日线样本，2024-02-01 ~ 2026-12-27，每个合约一个 CSV：
+`date, open, high, low, close, amount, eLSA, eLSOI`。
+
+就是把 `swap/all_swap/1d` 的 K 线、`eliteLSAccountRatio/1d` 的 eLSA、`eliteLSOIRatio/1d` 的 eLSOI 按日期并到一张表里，给 `case_studies/elite_long_short_ratio/backtest_elsa2.py` 当跑通用的最小输入用（这个脚本默认读它）。完整数据有 288 个合约，不在仓库里。
 
 ## 说明
 

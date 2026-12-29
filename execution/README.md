@@ -9,7 +9,6 @@
 | `Account_message.py` | `account_message()` 调 `get_maximum_trade_size`，分别查空腿、多腿最多能开多少张 |
 | `Order.py` | 限价单等下单封装；`simulate_message` / `real_message` 对应模拟盘和实盘 |
 | `spider_contract.py` | 拉 OKX 合约列表，处理当周/次周/当季/次季合约的切换 |
-| `Spider_contract_旧版.py` | 旧版合约列表脚本 |
 | `example_real.py` | OKX 各 API 的调用示例 |
 | `websocket_example_real.py` | WebSocket 登录、订阅、下单的示例 |
 | `lever_data/Lever_list_operate.py` | 读杠杆档位：先找本地 `lever_data/real|simulate/<合约名>`，没有就调 OKX 的 tier 接口拉一份存盘 |

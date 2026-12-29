@@ -21,6 +21,7 @@ venv/
 logs/
 *.log
 *.csv
+!data/samples/elite_ls_daily/*.csv
 *.parquet
 *.h5
 *.pkl

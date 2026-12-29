@@ -1,6 +1,6 @@
 # finance-program
 
-我是 Isen，在成都做 Python 量化研究。这个仓库放的是我 2023 年到现在写的一些代码，主要有三块：
+我是 Isen，在成都做 Python 量化研究，求职方向是风控 / 数据分析。这个仓库放的是我 2023 年到现在写的一些代码，主要有三块：
 
 - OKX 上永续、交割合约的套利策略和因子策略
 - Futu、Tiger 接口上的美股股票、期权、期货策略
@@ -33,14 +33,14 @@ tests/          仓库自检：语法编译、密钥扫描、README 链接
 - [data/README.md](data/README.md)：采集脚本和数据样本
 - [research/README.md](research/README.md)：图表和笔记索引
 - [case_studies/crypto_arbitrage/README.md](case_studies/crypto_arbitrage/README.md)：期现套利从信号到下单一整套
-- [case_studies/elite_long_short_ratio/README.md](case_studies/elite_long_short_ratio/README.md)：eLSA / eLSOI 因子的两条规则
+- [case_studies/elite_long_short_ratio/README.md](case_studies/elite_long_short_ratio/README.md)：eLSA / eLSOI 因子的规则，和一次可复现的回测（2025–2026 年化 15.4%、最大回撤 3.9%）
 - [examples/README.md](examples/README.md)：能直接跑的示例
 
 ## 有多少代码
 
-- 策略脚本 156 个：OKX 合约 56 个，美股期权 54 个，美股股票和 A 股因子 27 个，期货 19 个
-- 交易接口 16 个，数据采集 23 个
-- 研究图表 41 张，杠杆档位样本 49 个（`data/samples/lever_data/`）
+- 策略脚本 136 个：OKX 合约 52 个，美股期权 43 个，美股股票和 A 股因子 22 个，期货 19 个
+- 交易接口 15 个，数据采集 23 个
+- 研究图表 41 张；数据样本：杠杆档位 49 个（`data/samples/lever_data/`）、eLSA 日线 6 个合约（`data/samples/elite_ls_daily/`）
 - 完整的行情数据 20GB 以上，在本机，没有上传
 
 ## 先跑一个能出结果的
@@ -54,6 +54,16 @@ python examples/max_position_demo.py --contract BTC-USDT-SWAP --equity 5000 --pr
 ![杠杆档位示例](examples/lever_tiers.png)
 
 说明在 [examples/README.md](examples/README.md)，notebook 版在 `examples/leverage_tiers.ipynb`。
+
+另一个能跑出曲线的：`python case_studies/elite_long_short_ratio/backtest_elsa2.py`（默认跑自带的 6 个合约小样本；用全量数据要指定本地的 `AAA_database` 目录，结果见那个目录的 README）。
+
+## 和风控 / 数据分析的关系
+
+仓库里跟这两类岗位最沾边的几块：
+
+- `data/collectors/`：行情、合约、资金费、持仓比数据的采集，字段清洗和对齐
+- `execution/README.md`：下单前查最大可交易数量、按杠杆档位算可开张数、持仓记录、模拟/实盘隔离
+- `case_studies/elite_long_short_ratio/backtest_elsa2.py`：一条规则从信号到日度权益、回撤的完整回测
 
 ## 怎么跑
 
