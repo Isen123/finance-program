@@ -1,0 +1,13 @@
+# 常用依赖；不同券商/交易所 SDK 需按项目单独安装
+pandas
+numpy
+requests
+matplotlib
+websocket-client
+beautifulsoup4
+lxml
+openpyxl
+
+# 可选（按需安装）
+# futu-api
+# tigeropen
