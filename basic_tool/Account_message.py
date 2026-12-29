@@ -29,9 +29,9 @@ def account_message(message, id_pair):
 
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = ["xxx",
+                        "xxx", "namw", False, '2']
+    real_message = ["xxx",
+                    "xxx", "***REMOVED***4", False, '0']
     a = account_message(simulate_message, ['ETH-USDT-SWAP', 'ETH-USDT-210416'])
     print(a)
