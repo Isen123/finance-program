@@ -22,6 +22,7 @@ logs/
 *.log
 *.csv
 !data/samples/elite_ls_daily/*.csv
+!case_studies/elite_long_short_ratio/trades.csv
 *.parquet
 *.h5
 *.pkl
