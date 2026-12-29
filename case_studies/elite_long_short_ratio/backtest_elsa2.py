@@ -243,8 +243,10 @@ def main():
         print("{}: {:+.1%}".format(y, seg.iloc[-1] / base - 1))
 
     if args.trades_csv:
-        pd.DataFrame([{"name": t["name"], "entry": t["entry"].date(), "exit": t["exit"].date(),
-                       "hold": t["hold"]} for t in trades]).to_csv(args.trades_csv, index=False)
+        rows = [{"name": t["name"], "entry": t["entry"].date(), "exit": t["exit"].date(),
+                 "hold": t["hold"], "short_ret": round(float(np.prod(1 + t["r"]) - 1), 4)}
+                for t in trades]
+        pd.DataFrame(rows).to_csv(args.trades_csv, index=False)
         print("逐笔明细 ->", args.trades_csv)
     if args.plot:
         plot_curve(curve, args.plot, "eLSA2 short, lv={} pos={}".format(args.lv, args.pos))

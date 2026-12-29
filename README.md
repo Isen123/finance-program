@@ -32,8 +32,8 @@ tests/          仓库自检：语法编译、密钥扫描、README 链接
 - [execution/README.md](execution/README.md)：交易接口，以及下单前的几个检查（最大可交易量、杠杆档位、持仓记录、模拟/实盘）
 - [data/README.md](data/README.md)：采集脚本和数据样本
 - [research/README.md](research/README.md)：图表和笔记索引
-- [case_studies/crypto_arbitrage/README.md](case_studies/crypto_arbitrage/README.md)：期现套利从信号到下单一整套
-- [case_studies/elite_long_short_ratio/README.md](case_studies/elite_long_short_ratio/README.md)：eLSA / eLSOI 因子的规则，和一次可复现的回测（2025–2026 年化 15.4%、最大回撤 3.9%）
+- [case_studies/crypto_arbitrage/README.md](case_studies/crypto_arbitrage/README.md)：期现套利从信号到下单一整套（代码结构，没有回测结果）
+- [case_studies/elite_long_short_ratio/README.md](case_studies/elite_long_short_ratio/README.md)：eLSA / eLSOI 因子的规则，和一次可复现的回测（2025–2026 年化 15.4%、最大回撤 3.9%；逐笔明细在 `trades.csv`）
 - [examples/README.md](examples/README.md)：能直接跑的示例
 
 ## 有多少代码

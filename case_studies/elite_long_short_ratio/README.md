@@ -113,6 +113,8 @@ python case_studies/elite_long_short_ratio/backtest_elsa2.py \
 
 ![权益曲线](equity_curve.png)
 
+逐笔明细在 [trades.csv](trades.csv)：80 行，每行一笔（合约名、入场日、出场日、持仓天数、做空收益率 `short_ret`）。`short_ret` 是不加杠杆、不算费用、按日收益连乘的原始做空收益。
+
 ### 参数敏感性
 
 同样的回测，把参数动一小格（杠杆、仓位不变）：
