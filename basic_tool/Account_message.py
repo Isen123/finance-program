@@ -32,6 +32,6 @@ if __name__ == '__main__':
     simulate_message = ["xxx",
                         "xxx", "namw", False, '2']
     real_message = ["xxx",
-                    "xxx", "***REMOVED***4", False, '0']
+                    "xxx", "name", False, '0']
     a = account_message(simulate_message, ['ETH-USDT-SWAP', 'ETH-USDT-210416'])
     print(a)
