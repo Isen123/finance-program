@@ -1,3 +1,4 @@
+import os
 import okex.Market_api as Market
 import pandas as pd
 import okex.Account_api as Account
@@ -12,8 +13,7 @@ pd.set_option('display.max_rows', 5000)
 def premium_rate(id_pair):
     global signal
     # 数据获取
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     instid = id_pair[0]
     api_key, secret_key, passphrase, f, flag = real_message[0], real_message[1], \
                                                real_message[2], real_message[3], real_message[4]
@@ -226,10 +226,8 @@ def signal(message, id_pair, pos, contract_faceValue, act=False):
 
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     # id名，单次买入量，expand率，shrink率，out利率
     instid_pair = ['BTC-USDT', 100, -0.015, -0.005, -0.010]
     pos, contract_faceValue = get_basic_message(simulate_message, instid_pair)

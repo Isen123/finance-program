@@ -19,12 +19,9 @@ def spider_kline(period, stock, limit=1000):
         'Connection': 'keep-alive',
         'sec-ch-ua': '" Not A;Brand";v="99", "Chromium";v="101", "Google Chrome";v="101"',
         'timeout': '10000',
-        # 'ftID': '5210537262670.***REMOVED***.1010L8o0.1294AD863C2A8B51',
         'x-cdn': 'https://static.okx.com',
-        'devId': '***REMOVED***',
         'Accept-Language': 'zh-CN',
         'sec-ch-ua-mobile': '?0',
-        'Authorization': '***REMOVED***',
         'Accept': 'application/json',
         'x-utc': '8',
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.41 Safari/537.36',
@@ -35,7 +32,6 @@ def spider_kline(period, stock, limit=1000):
         'Sec-Fetch-Dest': 'empty',
         # 'Referer': 'https://www.okx.com/trade-futures/btc-usdt-220603',
         'Accept-Encoding': 'gzip, deflate, br',
-        'Cookie': '***REMOVED***',
     }
     data = requests.get(url, headers=headers, verify=False).json()
     df = data['new_coin_1h']

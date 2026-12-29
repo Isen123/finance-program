@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from Hedge_Arbitrage.Ha_signal import in_signal, out_signal
 from Hedge_Arbitrage.Hedge_order_operate import shrink_in, expand_in, out
@@ -15,10 +16,8 @@ BTC-当季，BTC-次季
 pd.set_option('expand_frame_repr', False)
 pd.set_option('display.max_rows', 5000)
 
-simulate_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '2']
-real_message = ["***REMOVED***",
-                "***REMOVED***", "***REMOVED***4", False, '0']
+simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
 
 # 监控标的(短期优先长期，BTC有限ETH)
 # 短期标的，长期标的，shrink进场率，expand进场率，shrink出场率，expand出场率，杠杆，usdt买入张数，usd倍率，usdt合约价值，币本位合约价值

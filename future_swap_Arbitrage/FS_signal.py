@@ -1,3 +1,4 @@
+import os
 import okex.Market_api as Market
 import pandas as pd
 from Hedge_Arbitrage.profits_calculate import profits_calculate
@@ -12,8 +13,7 @@ pd.set_option('display.max_rows', 5000)
 def premium_rate(id_pair):
     global signal
     # 数据获取
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     short_instid, long_instid = id_pair[0], id_pair[1]
     api_key, secret_key, passphrase, f, flag = real_message[0], real_message[1], real_message[2], real_message[3], \
                                                real_message[4]
@@ -173,10 +173,8 @@ def out_signal(id_pair):
 
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     first_lever_list = {100, 66, 50, 40, 33}
     second_lever_list = [75, 50, 40, 33]
     # 短期标的，长期标的，shrink进场率，expand进场率，shrink出场率，expand出场率，usdt买入张数，usd倍率，usdt合约价值，币本位合约价值

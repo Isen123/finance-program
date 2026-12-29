@@ -1,3 +1,4 @@
+import os
 import okex.Trade_api as Trade
 
 """
@@ -63,9 +64,7 @@ def expand(message, id_pair, short_id, long_id):
 
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     instid_pair = ['ETH-USDT', 20, 0, 0.005]
     expand(simulate_message, instid_pair, 'BTC-USDT-210618', 'BTC-USDT-210625')

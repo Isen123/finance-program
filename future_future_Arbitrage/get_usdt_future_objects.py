@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import okex.Public_api as Public
 
@@ -7,8 +8,7 @@ pd.set_option('display.max_rows', 5000)
 
 
 def get_usdt_future_object():
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     api_key, secret_key, passphrase, f, flag = real_message[0], real_message[1], real_message[2], real_message[3], \
                                                real_message[4]
     publicAPI = Public.PublicAPI(api_key, secret_key, passphrase, False, flag)

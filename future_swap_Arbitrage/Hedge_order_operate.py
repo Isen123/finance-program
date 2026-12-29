@@ -1,3 +1,4 @@
+import os
 import okex.Account_api as Account
 import okex.Trade_api as Trade
 import pandas as pd
@@ -195,10 +196,8 @@ def out(message, id_pair):
             sell_usd(message, coin_name)
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     # 短期标的，长期标的，shrink进场率，expand进场率，shrink出场率，expand出场率，杠杆，usdt买入张数，usd倍率，usdt合约价值，币本位合约价值
     instid_pair = ['ETH-USDT-SWAP', 'ETH-USDT-210416', 0.01, -0.01, 0, 0, 70, 10, 20, 0.1, 10]
     # instid_pair = ['BTC-USDT', 'BTC-USDT-SWAP', 0.01, -0.01, 0, 0, 10, 10, 20, 0.2, 10]

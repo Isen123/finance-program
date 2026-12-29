@@ -1,3 +1,4 @@
+import os
 import okex.Account_api as Account
 import okex.Funding_api as Funding
 import okex.Market_api as Market
@@ -8,9 +9,9 @@ import okex.status_api as Status
 import json
 
 if __name__ == '__main__':
-    api_key = "***REMOVED***"
-    secret_key = "***REMOVED***"
-    passphrase = "***REMOVED***"
+    api_key = os.getenv("API_KEY")
+    secret_key = os.getenv("API_SECRET")
+    passphrase = os.getenv("API_PASSPHRASE")
     # flag是实盘与模拟盘的切换参数
     # flag = '2'  # 模拟盘
     flag = '0'  # 实盘

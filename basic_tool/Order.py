@@ -1,10 +1,9 @@
+import os
 import okex.Account_api as Account
 import okex.Trade_api as Trade
 
-simulate_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '2']
-real_message = ["***REMOVED***",
-                "***REMOVED***", "***REMOVED***4", False, '0']
+simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
 
 
 def limit_order(*message, instId, side, posSide, price, number, lever, ordType='limit'):

@@ -1,10 +1,11 @@
+import os
 import okex.Account_api as Account
 
 
 def account_message(message, id_pair):
     """
-     api_key="***REMOVED***"
-     secret_key="***REMOVED***"
+     api_key=os.getenv("API_KEY")
+     secret_key=os.getenv("API_SECRET")
 
      返回参数（单位均为指定币种）：
      availEq	可用保证金
@@ -29,9 +30,7 @@ def account_message(message, id_pair):
 
 
 if __name__ == '__main__':
-    simulate_message = ["xxx",
-                        "xxx", "namw", False, '2']
-    real_message = ["xxx",
-                    "xxx", "name", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     a = account_message(simulate_message, ['ETH-USDT-SWAP', 'ETH-USDT-210416'])
     print(a)

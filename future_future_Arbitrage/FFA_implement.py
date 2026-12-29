@@ -1,3 +1,4 @@
+import os
 from FFA_signal import signal
 from FFA_order import shrink, expand
 import pandas as pd
@@ -68,10 +69,8 @@ def implement(message, id_pair, act=False):
 
 
 if __name__ == '__main__':
-    simulate_message = ["***REMOVED***",
-                        "***REMOVED***", "***REMOVED***4", False, '2']
-    real_message = ["***REMOVED***",
-                    "***REMOVED***", "***REMOVED***4", False, '0']
+    simulate_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '2']
+    real_message = [os.getenv("API_KEY"), os.getenv("API_SECRET"), os.getenv("API_PASSPHRASE"), False, '0']
     # id名，单次买入量，expand率，shrink率，out利率
     instid_pair = ['BTC-USDT', 100,  -0.015, -0.005, -0.010]
     check_time = 0
